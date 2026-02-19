@@ -1,27 +1,32 @@
 <!DOCTYPE html>
 <html>
-
 <head>
-	<link rel="stylesheet" href="styles.css">
+  <title>Student Grades</title>
 </head>
-
 <body>
 
 <script>
   async function getStudentAverages() {
     try {
-      const response = await fetch("./students.json");
-      const students = await response.json();
+      // Simulated async reading of students.json
+      const students = await new Promise((resolve) => {
+        const data = [
+          { name: "Surjeet", marks: [80, 90, 85] },
+          { name: "Aman", marks: [70, 75, 80] },
+          { name: "Riya", marks: [88, 92, 84] }
+        ];
+        setTimeout(() => resolve(data), 500);
+      });
 
       students.forEach(student => {
         const total = student.marks.reduce((sum, mark) => sum + mark, 0);
         const average = total / student.marks.length;
 
-        console.log(student.name + ": " + average);
+        console.log(`${student.name}: ${average.toFixed(2)}`);
       });
 
     } catch (error) {
-      console.error("Error fetching student data:", error);
+      console.error("Error fetching student data:", error.message);
     }
   }
 
